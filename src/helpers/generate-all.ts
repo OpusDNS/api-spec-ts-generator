@@ -1,5 +1,5 @@
 import fs, { PathOrFileDescriptor } from 'fs';
-import yaml from 'js-yaml';
+import { load as loadYaml } from 'js-yaml';
 import { OpenAPISpec } from './utils';
 import { generateConstants } from './generate-constants';
 import { generateConstraints } from './generate-constraints';
@@ -14,7 +14,7 @@ import { generatePermissions } from './generate-permissions';
 import { generateTypeIds } from './generate-typeids';
 
 export function generateAllHelpers(schemaPath: PathOrFileDescriptor) {
-  const spec = yaml.load(fs.readFileSync(schemaPath, 'utf-8')) as OpenAPISpec;
+  const spec = loadYaml(fs.readFileSync(schemaPath, 'utf-8')) as OpenAPISpec;
   const schemaAliasMap = generateSchemas(spec);
   generateKeys(spec, schemaAliasMap);
   generateResponses(spec, schemaAliasMap);
